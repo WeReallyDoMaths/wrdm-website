@@ -25,7 +25,11 @@ export default function FreeResourcesPage() {
         </div>
       </section>
 
-      <section className="wrdm-section wrdm-container" aria-label="Choose your level">
+      <section className="wrdm-section wrdm-container" aria-labelledby="students-title">
+        <div className="wrdm-section-heading">
+          <p className="wrdm-eyebrow">For Students</p>
+          <h2 id="students-title">Choose Your Level</h2>
+        </div>
         <div className="wrdm-level-grid">
           {freeLevels.map((level) => {
             const videos = videoTopics.filter((t) => t.levelSlug === level.slug).reduce((n, t) => n + t.videos.filter((v) => v.youtubeId).length, 0);
@@ -43,6 +47,10 @@ export default function FreeResourcesPage() {
             );
           })}
         </div>
+        <aside className="wrdm-follow-on">
+          <h3>For Teachers</h3>
+          <p>I share planned units for free, with PowerPoints, worksheets and notes on why each question is there. See the <a href="/free-resources/teachers#powerpoints" className="wrdm-inline-link">PowerPoints</a> and <a href="/free-resources/teachers#worksheets" className="wrdm-inline-link">worksheets</a>.</p>
+        </aside>
       </section>
 
       <ContactPanel />

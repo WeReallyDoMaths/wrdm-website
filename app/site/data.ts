@@ -284,6 +284,15 @@ export const freeWorksheets: Worksheet[] = [
   },
 ];
 
+// For Teachers page (/free-resources/teachers).
+// TODO: replace with the link to a private feedback form (e.g. a Google Form only you can see).
+// While it is empty, the feedback button opens an email to CONTACT_EMAIL instead.
+export const TEACHER_FEEDBACK_FORM_URL = "";
+
+// Units shared free for teachers. Add an entry when a unit is ready; leave a file empty to show "Coming soon".
+export type TeacherUnit = { title: string; course: string; powerpoint: string; worksheet: string; planningNotes: string };
+export const teacherUnits: TeacherUnit[] = [];
+
 // Free videos on the public YouTube channel, shown on the free resources page for their level (levelSlug).
 // To add a video: add a line with its YouTube ID (the part after "v=" in the link).
 // Videos without an ID show as "Coming soon".

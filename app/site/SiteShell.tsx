@@ -252,7 +252,7 @@ const navigation: NavItem[] = [
     ],
   },
   {
-    label: "Free Resources",
+    label: "Free for Students",
     href: "/free-resources",
     groups: [
       {
@@ -260,6 +260,20 @@ const navigation: NavItem[] = [
         links: freeLevels.map((l) => ({ label: l.name, href: `/free-resources/${l.slug}`, note: l.years })),
       },
       { links: [{ label: "All free resources", href: "/free-resources" }] },
+    ],
+  },
+  {
+    label: "For Teachers",
+    href: "/free-resources/teachers",
+    groups: [
+      {
+        heading: "Free for teachers",
+        links: [
+          { label: "PowerPoints", href: "/free-resources/teachers#powerpoints", note: "With planning notes" },
+          { label: "Worksheets", href: "/free-resources/teachers#worksheets", note: "Ready to print" },
+        ],
+      },
+      { links: [{ label: "How I plan, and feedback", href: "/free-resources/teachers" }] },
     ],
   },
   {
@@ -411,7 +425,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         .wrdm-site .wrdm-nav-group-plain a { font-size: .85rem; color: var(--muted); }
         .wrdm-site .wrdm-header-apply { padding-inline: 1.4rem !important; background: linear-gradient(135deg, #b4975b, #927020); box-shadow: 0 6px 16px rgba(146,112,32,.25); }
         .wrdm-site .wrdm-header-apply:hover { background: #927020; }
-        .wrdm-site .wrdm-mobile-links > a.wrdm-mobile-link, .wrdm-site .wrdm-mobile-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: .8rem 0; border: 0; border-bottom: 1px solid #efe9dc; background: none; font: inherit; font-size: 1rem; font-weight: 600; color: var(--navy); text-align: left; cursor: pointer; }
+        .wrdm-site .wrdm-mobile-links > a.wrdm-mobile-link.wrdm-mobile-link, .wrdm-site .wrdm-mobile-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: .8rem 0; border: 0; border-bottom: 1px solid #efe9dc; background: none; font: inherit; font-size: 1rem; font-weight: 600; color: var(--navy); text-align: left; cursor: pointer; }
         .wrdm-site .wrdm-mobile-trigger[aria-expanded="true"] .wrdm-nav-chevron { transform: rotate(180deg); }
         .wrdm-site .wrdm-mobile-panel { padding: .3rem 0 .7rem .9rem; border-bottom: 1px solid #efe9dc; }
         .wrdm-site .wrdm-mobile-panel a { display: block; padding: .5rem 0; color: var(--muted); font-size: .95rem; }
@@ -453,7 +467,10 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         .wrdm-site .wrdm-parent-tips h3 { font-size: 1.05rem; font-weight: 650; }
         .wrdm-site .wrdm-parent-tips p { margin-top: .5rem; color: var(--muted); font-size: .92rem; line-height: 1.75; }
         @media (max-width: 1023px) { .wrdm-site .wrdm-week-routine { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+        @media (max-width: 639px) { .wrdm-site .wrdm-sheet-actions { width: 100%; } .wrdm-site .wrdm-sheet-actions .wrdm-button { flex: 1 1 0; white-space: nowrap; } }
         @media (max-width: 639px) { .wrdm-site .wrdm-week-routine, .wrdm-site .wrdm-get-most ul { grid-template-columns: 1fr; } .wrdm-site .wrdm-get-most { padding: 1.4rem; } }
+        .wrdm-site .wrdm-prose { max-width: 760px; }
+        .wrdm-site .wrdm-prose p { margin-top: 1rem; color: var(--muted); font-size: 1.02rem; line-height: 1.9; }
         .wrdm-site .wrdm-menu-toggle { display: none; cursor: pointer; }
         .wrdm-site .wrdm-mobile-nav {
           padding: 1.2rem 0 1.5rem; border-top: 1px solid #e8e3d8;
@@ -632,7 +649,8 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           .wrdm-site .wrdm-course { padding: 1.5rem; }
           .wrdm-site .wrdm-steps { grid-template-columns: 1fr; gap: 1rem; }
           .wrdm-site .wrdm-step { display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; }
-          .wrdm-site .wrdm-step-number { grid-row: span 2; }
+          .wrdm-site .wrdm-step-number { grid-row: span 3; }
+          .wrdm-site .wrdm-step > :not(.wrdm-step-number) { grid-column: 2; }
           .wrdm-site .wrdm-step h3 { margin-top: 0; }
           .wrdm-site .wrdm-step p { max-width: none; }
           .wrdm-site .wrdm-teacher-panel { grid-template-columns: 1fr; gap: 1.8rem; padding: 1.5rem; }
@@ -843,11 +861,11 @@ export default function SiteShell({ children }: { children: ReactNode }) {
                 <div key={item.label} className={`wrdm-nav-item${openMenu === item.label ? " is-open" : ""}`}
                   onMouseLeave={() => setOpenMenu((m) => (m === item.label ? null : m))}>
                   <button type="button" className="wrdm-nav-trigger" aria-expanded={openMenu === item.label}
-                    aria-controls={`wrdm-menu-${item.label}`}
+                    aria-controls={`wrdm-menu-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
                     onClick={() => setOpenMenu((m) => (m === item.label ? null : item.label))}>
                     {item.label}<Chevron />
                   </button>
-                  <div id={`wrdm-menu-${item.label}`} className="wrdm-nav-panel">
+                  <div id={`wrdm-menu-${item.label.toLowerCase().replace(/\s+/g, "-")}`} className="wrdm-nav-panel">
                     {item.groups.map((group, i) => (
                       <div key={i} className={`wrdm-nav-group${group.heading ? "" : " wrdm-nav-group-plain"}`}>
                         {group.heading && <p className="wrdm-nav-heading">{group.heading}</p>}
@@ -941,6 +959,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
             <p className="wrdm-copyright">© 2026 #WeReallyDoMaths. All rights reserved.</p>
             <nav className="wrdm-footer-links" aria-label="More">
               <a href="/parents">For Parents</a>
+              <a href="/free-resources/teachers">For Teachers</a>
               <a href="/#how">How It Works</a>
               <a href="/#teacher">About Me</a>
               <a href="/#faq">FAQ</a>
