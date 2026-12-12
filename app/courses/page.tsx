@@ -29,7 +29,7 @@ export default function CoursesPage() {
         </aside>
       </section>
 
-      <section className="wrdm-section wrdm-container" aria-labelledby="timetable-title">
+      <section id="timetable" className="wrdm-section wrdm-container" aria-labelledby="timetable-title">
         <div className="wrdm-section-heading">
           <p className="wrdm-eyebrow">Timetable</p>
           <h2 id="timetable-title">Weekly Lessons and Drop-ins</h2>

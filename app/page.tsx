@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 import SiteShell from "./site/SiteShell";
 import { block, courses, earlyBird, ialBundle, includes } from "./site/data";
-import { ContactPanel, CourseCards, IncludesTable, MaterialsGrid, ResultsStrip } from "./site/parts";
+import { ContactPanel, CourseCards, IncludesTable, LearningSteps, MaterialsGrid, ResultsStrip, TAGLINE } from "./site/parts";
 
 export const metadata: Metadata = {
   title: "Short Online Maths Courses, KS3 to International A Level",
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 const steps = [
   { title: "Watch", description: "Tailored course videos teach each topic, walk through exam questions and share exam tips." },
   { title: "Practise", description: "Worksheets, past-paper booklets by topic and predicted papers, all with worked solutions." },
-  { title: "Learn live", description: "A weekly live lesson with me, Seymour, on Google Meet, in a small group of up to eight students." },
+  { title: "Learn live", description: "A weekly live lesson with me on Google Meet, in a small group of up to eight students." },
   { title: "Drop in", description: "Bring any question to my weekly drop-in and we work through it together." },
-  { title: "Get feedback", description: "Upload your exam papers and get them back marked, with clear next steps." },
+  { title: "Get feedback", description: "Scan your exam papers and submit them in Google Classroom. I mark them and send them back with clear next steps." },
 ];
 
 const questions = [
@@ -38,11 +38,11 @@ const questions = [
   },
   {
     question: "How big are the groups?",
-    answer: "Each group has up to eight students and is taught live by Seymour, so everyone gets attention and can ask questions. A group runs once at least three students have enrolled.",
+    answer: "Each group has up to eight students and is taught live by me, so everyone gets attention and can ask questions. A group runs once at least three students have enrolled.",
   },
   {
     question: "How does marking and feedback work?",
-    answer: "Course materials are shared through Google Classroom. You upload photos or a scan of your written working, and your paper comes back marked with comments on where marks were lost and what to do next.",
+    answer: "Everything for your course is in your own Google Classroom: videos, worksheets, past-paper booklets and exam papers. Do the paper on paper, then scan or photograph your working and submit it there. I mark it and return it in Google Classroom with comments on where marks were lost and what to practise next.",
   },
   {
     question: "Do you offer courses for KS3 and Year 10?",
@@ -76,8 +76,8 @@ export default function Home() {
           <p className="wrdm-launch-date"><strong>Six-week courses begin</strong><time dateTime="2027-03-29">29 March 2027</time>{earlyBird.active && <span>· Early-bird prices until {earlyBird.deadline}</span>}</p>
           <div className="wrdm-hero-intro">
             <div>
-              <p className="wrdm-hero-tagline">Watch. Practise. Learn live. Get feedback.</p>
-              <p className="wrdm-hero-description">Focused revision for Year 11 Higher and International A Level Pure Mathematics 2, Pure Mathematics 4 and Mechanics 1. Every course includes tailored videos for each topic, exam question walkthroughs, exam tips and tricks, worksheets, past-paper booklets by topic and predicted papers. Choose self-study, or the full course with live group lessons, drop-ins and marked papers.</p>
+              <p className="wrdm-hero-tagline">{TAGLINE}</p>
+              <p className="wrdm-hero-description"><strong>Maths is learned by doing. I show you how, then you practise until it’s yours.</strong> Focused revision for Year 11 Higher and International A Level Pure Mathematics 2, Pure Mathematics 4 and Mechanics 1. Every course includes tailored videos for each topic, exam question walkthroughs, exam tips and tricks, worksheets, interactive online practice, past-paper booklets by topic and predicted papers. Choose self-study, or the full course with live group lessons, drop-ins and marked papers.</p>
               <div className="wrdm-actions">
                 <a href="/courses" className="wrdm-button wrdm-primary">See the Courses</a>
                 <a href="/enrol" className="wrdm-button wrdm-secondary">Enrol Now</a>
@@ -106,6 +106,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <LearningSteps />
 
       <ResultsStrip />
 

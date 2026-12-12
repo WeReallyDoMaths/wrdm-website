@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { InlineMath } from "react-katex";
 import type { ReactNode } from "react";
-import { CONTACT_EMAIL, YOUTUBE_CHANNEL_URL } from "./data";
+import { CONTACT_EMAIL, YOUTUBE_CHANNEL_URL, courses, freeLevels } from "./data";
 
 export function LessonTimes({ uae, uk }: { uae: string; uk: string }) {
   return <span className="wrdm-time-pair"><span className="wrdm-time-uae">{uae} UAE</span><span className="wrdm-time-uk">{uk} UK</span></span>;
@@ -225,19 +225,89 @@ function MathWatermark() {
   );
 }
 
-const navigation = [
-  ["Home", "/"],
-  ["Courses", "/courses"],
-  ["Free Videos", "/videos"],
-  ["How It Works", "/#how"],
-  ["Prices", "/#prices"],
-  ["About", "/#teacher"],
-  ["FAQ", "/#faq"],
-  ["Contact", "/#contact"],
+type NavLink = { label: string; href: string; note?: string };
+type NavItem = { label: string; href: string; groups?: { heading?: string; links: NavLink[] }[] };
+
+// The top menu. Items with groups open a dropdown (desktop) or a collapsible section (mobile).
+const navigation: NavItem[] = [
+  { label: "Home", href: "/" },
+  {
+    label: "Courses",
+    href: "/courses",
+    groups: [
+      {
+        heading: "Year 11 (IGCSE)",
+        links: courses.filter((c) => c.level.startsWith("KS4")).map((c) => ({ label: c.title, href: `/courses/${c.slug}`})),
+      },
+      {
+        heading: "International A Level",
+        links: courses.filter((c) => c.level.startsWith("KS5")).map((c) => ({ label: c.title, href: `/courses/${c.slug}` })),
+      },
+      {
+        links: [
+          { label: "All courses and timetable", href: "/courses" },
+          { label: "Prices", href: "/#prices" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Free Resources",
+    href: "/free-resources",
+    groups: [
+      {
+        heading: "Free videos and worksheets",
+        links: freeLevels.map((l) => ({ label: l.name, href: `/free-resources/${l.slug}`, note: l.years })),
+      },
+      { links: [{ label: "All free resources", href: "/free-resources" }] },
+    ],
+  },
+  {
+    label: "Support",
+    href: "/support",
+    groups: [
+      {
+        links: [
+          { label: "Weekly drop-ins", href: "/support#drop-ins", note: "Live help with any question" },
+          { label: "Assignment marking", href: "/support#marking", note: "Written feedback in 5 working days" },
+          { label: "Small-group tuition", href: "/support#group-tuition", note: "Live lessons, up to 8 students" },
+        ],
+      },
+    ],
+  },
+  { label: "Results", href: "/#results" },
+  { label: "Contact", href: "/#contact" },
 ];
+
+function Chevron() {
+  return (
+    <svg className="wrdm-nav-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function SiteShell({ children }: { children: ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!openMenu) return;
+    function onPointer(event: PointerEvent) {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) setOpenMenu(null);
+    }
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpenMenu(null);
+    }
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [openMenu]);
 
   return (
     <div className="wrdm-site">
@@ -323,6 +393,67 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         .wrdm-site .wrdm-resources-mobile { margin: .5rem 0; }
         .wrdm-site .wrdm-resources-mobile summary { width: 100%; justify-content: space-between; }
         .wrdm-site .wrdm-resources-mobile .wrdm-resources-links { position: static; width: 100%; margin-top: .5rem; box-shadow: none; }
+        .wrdm-site .wrdm-desktop-nav { gap: .35rem; }
+        .wrdm-site .wrdm-nav-link, .wrdm-site .wrdm-nav-trigger { display: inline-flex; align-items: center; gap: .3rem; padding: .55rem .7rem; border: 0; border-radius: .6rem; background: none; font: inherit; font-size: .88rem; font-weight: 500; color: var(--muted); cursor: pointer; }
+        .wrdm-site .wrdm-nav-link:hover, .wrdm-site .wrdm-nav-trigger:hover, .wrdm-site .wrdm-nav-item.is-open .wrdm-nav-trigger, .wrdm-site .wrdm-nav-item:hover .wrdm-nav-trigger { color: var(--navy); background: #f5f2e9; }
+        .wrdm-site .wrdm-nav-chevron { color: var(--gold); transition: transform .18s ease; }
+        .wrdm-site .wrdm-nav-item { position: relative; }
+        .wrdm-site .wrdm-nav-item.is-open .wrdm-nav-chevron, .wrdm-site .wrdm-nav-item:hover .wrdm-nav-chevron { transform: rotate(180deg); }
+        .wrdm-site .wrdm-nav-panel { display: none; position: absolute; left: 50%; top: calc(100% + .5rem); transform: translateX(-50%); min-width: 280px; padding: .5rem; background: #fff; border: 1px solid #ded5bf; border-radius: .9rem; box-shadow: 0 14px 36px rgba(23,35,56,.14); z-index: 60; }
+        .wrdm-site .wrdm-nav-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; }
+        .wrdm-site .wrdm-nav-item:hover .wrdm-nav-panel, .wrdm-site .wrdm-nav-item.is-open .wrdm-nav-panel { display: block; }
+        .wrdm-site .wrdm-nav-group + .wrdm-nav-group { margin-top: .35rem; padding-top: .35rem; border-top: 1px solid #efe9dc; }
+        .wrdm-site .wrdm-nav-heading { padding: .55rem .75rem .25rem; font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+        .wrdm-site .wrdm-nav-panel a { display: block; padding: .55rem .75rem; border-radius: .55rem; font-size: .9rem; color: var(--navy); }
+        .wrdm-site .wrdm-nav-panel a:hover { background: #f5f2e9; color: var(--navy); }
+        .wrdm-site .wrdm-nav-panel a span { display: block; font-weight: 600; }
+        .wrdm-site .wrdm-nav-panel a small { display: block; margin-top: .1rem; font-size: .76rem; color: var(--muted); }
+        .wrdm-site .wrdm-nav-group-plain a { font-size: .85rem; color: var(--muted); }
+        .wrdm-site .wrdm-header-apply { padding-inline: 1.4rem !important; background: linear-gradient(135deg, #b4975b, #927020); box-shadow: 0 6px 16px rgba(146,112,32,.25); }
+        .wrdm-site .wrdm-header-apply:hover { background: #927020; }
+        .wrdm-site .wrdm-mobile-links > a.wrdm-mobile-link, .wrdm-site .wrdm-mobile-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: .8rem 0; border: 0; border-bottom: 1px solid #efe9dc; background: none; font: inherit; font-size: 1rem; font-weight: 600; color: var(--navy); text-align: left; cursor: pointer; }
+        .wrdm-site .wrdm-mobile-trigger[aria-expanded="true"] .wrdm-nav-chevron { transform: rotate(180deg); }
+        .wrdm-site .wrdm-mobile-panel { padding: .3rem 0 .7rem .9rem; border-bottom: 1px solid #efe9dc; }
+        .wrdm-site .wrdm-mobile-panel a { display: block; padding: .5rem 0; color: var(--muted); font-size: .95rem; }
+        .wrdm-site .wrdm-mobile-panel .wrdm-nav-heading { padding-left: 0; }
+        .wrdm-site .wrdm-mobile-links .wrdm-button { margin-top: .5rem; }
+        .wrdm-site .wrdm-level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+        .wrdm-site .wrdm-level-card { display: block; padding: 1.6rem; background: rgba(255,255,255,.97); border: 1px solid rgba(146,112,32,.19); border-top: 3px solid #b4975b; border-radius: 1rem; transition: box-shadow .2s ease, transform .2s ease; }
+        .wrdm-site .wrdm-level-card:hover { box-shadow: 0 12px 28px rgba(23,35,61,.1); transform: translateY(-2px); }
+        .wrdm-site .wrdm-level-badge { display: inline-block; padding: .25rem .6rem; border-radius: .4rem; background: var(--navy); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .06em; }
+        .wrdm-site .wrdm-level-card h2 { margin-top: .9rem; font-size: 1.35rem; font-weight: 650; }
+        .wrdm-site .wrdm-level-card p { margin-top: .45rem; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+        .wrdm-site .wrdm-level-card .wrdm-level-years { margin-top: .2rem; color: var(--gold); font-weight: 600; font-size: .82rem; }
+        .wrdm-site .wrdm-level-card .wrdm-level-count { margin-top: 1rem; color: var(--navy); font-weight: 600; font-size: .85rem; }
+        .wrdm-site .wrdm-coming-soon { padding: 1.4rem 1.6rem; border: 1px dashed rgba(146,112,32,.35); border-radius: 1rem; background: rgba(255,255,255,.8); color: var(--muted); }
+        .wrdm-site .wrdm-sheet-list { display: grid; gap: 1rem; }
+        .wrdm-site .wrdm-sheet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.4rem 1.6rem; background: #fff; border: 1px solid #e5dfd2; border-radius: 1rem; }
+        .wrdm-site .wrdm-sheet h3 { margin-top: .3rem; font-size: 1.15rem; font-weight: 650; }
+        .wrdm-site .wrdm-sheet p:not(.wrdm-eyebrow) { margin-top: .3rem; color: var(--muted); font-size: .9rem; }
+        .wrdm-site .wrdm-sheet-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+        .wrdm-site .wrdm-support-card { padding: 2rem 2.2rem; background: rgba(255,255,255,.97); border: 1px solid rgba(146,112,32,.19); border-left: 4px solid #b4975b; border-radius: 1rem; }
+        .wrdm-site .wrdm-support-card h2 { margin-top: .4rem; font-size: clamp(1.5rem, 2.5vw, 2rem); }
+        .wrdm-site .wrdm-support-card ul { margin-top: 1rem; padding-left: 1.2rem; list-style: disc; color: var(--muted); line-height: 1.85; }
+        .wrdm-site .wrdm-support-card li + li { margin-top: .35rem; }
+        .wrdm-site .wrdm-week-routine { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; counter-reset: wk; }
+        .wrdm-site .wrdm-week-routine li { position: relative; padding: 1.4rem 1.4rem 1.5rem; background: rgba(255,255,255,.97); border: 1px solid rgba(146,112,32,.19); border-top: 3px solid #b4975b; border-radius: 1rem; }
+        .wrdm-site .wrdm-week-routine h3 { margin-top: .5rem; font-size: 1.08rem; font-weight: 650; }
+        .wrdm-site .wrdm-week-routine li > p:last-child { margin-top: .5rem; color: var(--muted); font-size: .9rem; line-height: 1.75; }
+        .wrdm-site .wrdm-get-most { margin-top: 1.5rem; padding: 1.6rem 1.9rem; background: #17233d; color: #fff; border-radius: 1rem; }
+        .wrdm-site .wrdm-get-most h3 { font-size: 1.2rem; font-weight: 650; color: #f4e9ca; }
+        .wrdm-site .wrdm-get-most ul { margin-top: 1rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem 2rem; }
+        .wrdm-site .wrdm-get-most li { position: relative; padding-left: 1.4rem; font-size: .92rem; line-height: 1.7; color: rgba(255,255,255,.82); }
+        .wrdm-site .wrdm-get-most li::before { content: "✓"; position: absolute; left: 0; color: #e2c47c; font-weight: 700; }
+        .wrdm-site .wrdm-get-most strong { color: #fff; }
+        .wrdm-site .wrdm-nudge { margin-top: .9rem; padding: .8rem 1.1rem; border-radius: .7rem; background: #f4e9ca; color: var(--navy); font-size: .92rem; line-height: 1.7; }
+        .wrdm-site .wrdm-parent-tips { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+        @media (max-width: 1023px) { .wrdm-site .wrdm-parent-tips { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+        @media (max-width: 639px) { .wrdm-site .wrdm-parent-tips { grid-template-columns: 1fr; } }
+        .wrdm-site .wrdm-parent-tips article { padding: 1.4rem 1.5rem; background: rgba(255,255,255,.97); border: 1px solid rgba(146,112,32,.19); border-left: 4px solid #b4975b; border-radius: 1rem; }
+        .wrdm-site .wrdm-parent-tips h3 { font-size: 1.05rem; font-weight: 650; }
+        .wrdm-site .wrdm-parent-tips p { margin-top: .5rem; color: var(--muted); font-size: .92rem; line-height: 1.75; }
+        @media (max-width: 1023px) { .wrdm-site .wrdm-week-routine { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+        @media (max-width: 639px) { .wrdm-site .wrdm-week-routine, .wrdm-site .wrdm-get-most ul { grid-template-columns: 1fr; } .wrdm-site .wrdm-get-most { padding: 1.4rem; } }
         .wrdm-site .wrdm-menu-toggle { display: none; cursor: pointer; }
         .wrdm-site .wrdm-mobile-nav {
           padding: 1.2rem 0 1.5rem; border-top: 1px solid #e8e3d8;
@@ -550,6 +681,72 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           .wrdm-site .wrdm-intro-panel .wrdm-button { width: 100%; }
         }
         /* New styles for the short-course pages. */
+        .wrdm-site .wrdm-inline-link { color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+        .wrdm-site .wrdm-unit-steps { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+        .wrdm-site .wrdm-unit-steps a { display: inline-flex; align-items: center; gap: .55rem; padding: .55rem .95rem; border: 1px solid #ded5bf; border-radius: 2rem; background: #fff; font-size: .88rem; font-weight: 600; }
+        .wrdm-site .wrdm-unit-steps a:hover { border-color: var(--gold); }
+        .wrdm-site .wrdm-unit-steps span { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #f4e9ca; color: var(--gold); font-size: .8rem; }
+        .wrdm-site .wrdm-ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; align-items: start; }
+        .wrdm-site .wrdm-idea { background: rgba(255,255,255,.97); border: 1px solid rgba(146,112,32,.19); border-left: 4px solid #b4975b; border-radius: 1rem; box-shadow: 0 6px 18px rgba(23,35,61,.05); transition: box-shadow .2s ease, transform .2s ease; }
+        .wrdm-site .wrdm-idea:hover { box-shadow: 0 10px 24px rgba(23,35,61,.1); transform: translateY(-1px); }
+        .wrdm-site .wrdm-idea[open] { transform: none; border-left-color: #17233d; }
+        .wrdm-site .wrdm-idea summary { list-style: none; display: flex; align-items: center; gap: .9rem; min-height: 4.75rem; padding: 1rem 1.25rem; cursor: pointer; }
+        .wrdm-site .wrdm-idea summary::-webkit-details-marker { display: none; }
+        .wrdm-site .wrdm-idea summary:focus-visible { outline: 2px solid #b4975b; outline-offset: 2px; border-radius: 1rem; }
+        .wrdm-site .wrdm-idea-number { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 999px; background: #17233d; color: #fff; font-weight: 700; font-size: .9rem; }
+        .wrdm-site .wrdm-idea-title { flex: 1; font-size: 1rem; font-weight: 650; line-height: 1.35; }
+        .wrdm-site .wrdm-idea-toggle { flex: none; width: 1.6rem; height: 1.6rem; border-radius: 999px; border: 1px solid rgba(146,112,32,.35); position: relative; }
+        .wrdm-site .wrdm-idea-toggle::before, .wrdm-site .wrdm-idea-toggle::after { content: ""; position: absolute; left: 50%; top: 50%; width: .7rem; height: 2px; background: #927020; transform: translate(-50%, -50%); transition: transform .2s ease; }
+        .wrdm-site .wrdm-idea-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+        .wrdm-site .wrdm-idea[open] .wrdm-idea-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+        .wrdm-site .wrdm-idea-body { padding: 0 1.25rem 1.25rem 1.25rem; border-top: 1px dashed rgba(146,112,32,.25); padding-top: 1rem; }
+        .wrdm-site .wrdm-idea-body p { margin-top: .5rem; color: var(--muted); font-size: .95rem; line-height: 1.75; }
+        .wrdm-site .wrdm-idea-body .katex-display { margin: .6rem 0; overflow-x: auto; overflow-y: hidden; }
+        @media (max-width: 640px) { .wrdm-site .wrdm-ideas { grid-template-columns: 1fr; } .wrdm-site .wrdm-idea-body { padding-left: 1.25rem; padding-right: 1.25rem; } }
+        .wrdm-site .wrdm-questions { display: grid; gap: 1.6rem; }
+        .wrdm-site .wrdm-question { overflow: hidden; background: rgba(255,255,255,.98); border: 1px solid rgba(23,35,56,.18); border-radius: 1.1rem; box-shadow: 0 8px 32px rgba(23,35,56,.035); }
+        .wrdm-site .wrdm-question-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: .85rem 1.5rem; background: var(--navy); color: #fff; font-weight: 700; font-size: .92rem; }
+        .wrdm-site .wrdm-question-title { font-weight: 500; opacity: .9; }
+        .wrdm-site .wrdm-challenge { padding: .15rem .55rem; border-radius: .35rem; background: #e8a33d; color: var(--navy); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+        .wrdm-site .wrdm-question-body { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 1.5rem; align-items: center; padding: 1.4rem 1.5rem .6rem; }
+        .wrdm-site .wrdm-question-stem p { line-height: 1.85; font-size: .97rem; }
+        .wrdm-site .wrdm-question-stem p + p { margin-top: .7rem; }
+        .wrdm-site .wrdm-question-stem .wrdm-g-note { margin-top: .8rem; color: var(--muted); font-size: .82rem; }
+        .wrdm-site .wrdm-question-diagram img { display: block; width: 100%; max-width: 340px; height: auto; margin-inline: auto; }
+        .wrdm-site .wrdm-setup { margin: .4rem 1.5rem 0; border: 1px dashed #ded5bf; border-radius: .7rem; background: #fdfcf9; }
+        .wrdm-site .wrdm-setup summary { cursor: pointer; padding: .65rem .9rem; font-size: .87rem; font-weight: 600; color: var(--gold); }
+        .wrdm-site .wrdm-setup > div { padding: 0 .9rem .8rem; color: var(--muted); font-size: .92rem; line-height: 1.8; }
+        .wrdm-site .wrdm-part { margin: 0 1.5rem; padding: 1.1rem 0; border-top: 1px solid #eeeae1; }
+        .wrdm-site .wrdm-setup + .wrdm-part, .wrdm-site .wrdm-question-body + .wrdm-part { border-top: 0; }
+        .wrdm-site .wrdm-question .wrdm-part:last-child { padding-bottom: 1.5rem; }
+        .wrdm-site .wrdm-part-prompt { display: flex; gap: .7rem; line-height: 1.8; font-size: .97rem; }
+        .wrdm-site .wrdm-part-label { color: var(--gold); font-weight: 700; flex-shrink: 0; }
+        .wrdm-site .wrdm-answer-row { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: .8rem 0 0 2rem; }
+        .wrdm-site .wrdm-answer { display: inline-flex; align-items: center; gap: .55rem; padding: .3rem .35rem .3rem .8rem; border: 1.5px solid #d8dce2; border-radius: .7rem; background: #fff; }
+        .wrdm-site .wrdm-answer.is-correct { border-color: #2e9e4f; background: #eef8f1; }
+        .wrdm-site .wrdm-answer.is-wrong { border-color: #c2413b; background: #fbefee; }
+        .wrdm-site .wrdm-answer-label { font-size: .92rem; white-space: nowrap; }
+        .wrdm-site .wrdm-answer input, .wrdm-site .wrdm-answer select { min-width: 0; width: 12rem; padding: .5rem .6rem; border: 0; background: transparent; font: inherit; font-size: .95rem; color: var(--navy); outline: none; }
+        .wrdm-site .wrdm-answer:focus-within { border-color: var(--gold); }
+        .wrdm-site .wrdm-check { min-height: 42px; padding: .55rem 1.3rem; }
+        .wrdm-site .wrdm-feedback { margin: .7rem 0 0 2rem; padding: .55rem .85rem; border-radius: .55rem; background: #fbefee; color: #8f2c27; font-size: .88rem; font-weight: 600; }
+        .wrdm-site .wrdm-feedback.is-correct { background: #eef8f1; color: #1f6b36; }
+        .wrdm-site .wrdm-feedback-note { margin: .6rem 0 0 2rem; color: var(--muted); font-size: .83rem; }
+        .wrdm-site .wrdm-scheme-toggle { margin: .7rem 0 0 2rem; padding: 0; border: 0; background: none; color: var(--gold); font: inherit; font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+        .wrdm-site .wrdm-scheme { margin: .8rem 0 0 2rem; padding: 1rem 1.2rem; border-left: 3px solid #b4975b; border-radius: 0 .7rem .7rem 0; background: #f8f5ec; font-size: .93rem; line-height: 1.8; }
+        .wrdm-site .wrdm-scheme p + p, .wrdm-site .wrdm-scheme p + div, .wrdm-site .wrdm-scheme div + p { margin-top: .5rem; }
+        .wrdm-site .wrdm-math-block { overflow-x: auto; }
+        @media (max-width: 899px) {
+          .wrdm-site .wrdm-question-body { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 639px) {
+          .wrdm-site .wrdm-question-head, .wrdm-site .wrdm-question-body { padding-inline: 1rem; }
+          .wrdm-site .wrdm-part { margin-inline: 1rem; }
+          .wrdm-site .wrdm-setup { margin-inline: 1rem; }
+          .wrdm-site .wrdm-answer-row, .wrdm-site .wrdm-feedback, .wrdm-site .wrdm-feedback-note, .wrdm-site .wrdm-scheme-toggle, .wrdm-site .wrdm-scheme { margin-left: 0; }
+          .wrdm-site .wrdm-answer { width: 100%; }
+          .wrdm-site .wrdm-answer input, .wrdm-site .wrdm-answer select { width: 100%; }
+        }
         .wrdm-site .wrdm-price-was { color: var(--muted); font-size: .78em; font-weight: 500; white-space: nowrap; }
         .wrdm-site .wrdm-price-tag small.wrdm-price-was { text-transform: none; letter-spacing: 0; font-size: .72rem; }
         .wrdm-site .wrdm-early-bird { display: inline-block; margin-top: .9rem; padding: .45rem .85rem; border-radius: .5rem; background: #f4e9ca; color: var(--navy); font-size: .85rem; font-weight: 600; }
@@ -566,6 +763,7 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         .wrdm-site .wrdm-contact-email { color: var(--gold); font-weight: 600; font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
         @media (max-width: 639px) { .wrdm-site .wrdm-contact-panel { padding: 1.5rem; } .wrdm-site .wrdm-contact-actions { width: 100%; } .wrdm-site .wrdm-contact-actions .wrdm-button { width: 100%; } }
         .wrdm-site .wrdm-materials-grid { row-gap: 1.8rem; }
+        @media (min-width: 1024px) { .wrdm-site .wrdm-materials-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
         @media (min-width: 640px) and (max-width: 899px) { .wrdm-site .wrdm-materials-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
         .wrdm-site .wrdm-page-hero { padding: 8.5rem 0 2.5rem; }
         .wrdm-site .wrdm-page-hero h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
@@ -639,8 +837,34 @@ export default function SiteShell({ children }: { children: ReactNode }) {
             <Image src="/wrdm-logo.png" alt="" width={837} height={817} sizes="(max-width: 1279px) 48px, 56px" />
             <span>#WRDM</span>
           </a>
-          <nav className="wrdm-desktop-nav" aria-label="Main navigation">
-            {navigation.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          <nav ref={navRef} className="wrdm-desktop-nav" aria-label="Main navigation">
+            {navigation.map((item) =>
+              item.groups ? (
+                <div key={item.label} className={`wrdm-nav-item${openMenu === item.label ? " is-open" : ""}`}
+                  onMouseLeave={() => setOpenMenu((m) => (m === item.label ? null : m))}>
+                  <button type="button" className="wrdm-nav-trigger" aria-expanded={openMenu === item.label}
+                    aria-controls={`wrdm-menu-${item.label}`}
+                    onClick={() => setOpenMenu((m) => (m === item.label ? null : item.label))}>
+                    {item.label}<Chevron />
+                  </button>
+                  <div id={`wrdm-menu-${item.label}`} className="wrdm-nav-panel">
+                    {item.groups.map((group, i) => (
+                      <div key={i} className={`wrdm-nav-group${group.heading ? "" : " wrdm-nav-group-plain"}`}>
+                        {group.heading && <p className="wrdm-nav-heading">{group.heading}</p>}
+                        {group.links.map((link) => (
+                          <a key={link.href} href={link.href} onClick={() => setOpenMenu(null)}>
+                            <span>{link.label}</span>
+                            {link.note && <small>{link.note}</small>}
+                          </a>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <a key={item.label} href={item.href} className="wrdm-nav-link">{item.label}</a>
+              ),
+            )}
           </nav>
           <div className="wrdm-header-actions">
             <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Course enquiry")}`} className="wrdm-button wrdm-secondary">Email Me</a>
@@ -662,9 +886,30 @@ export default function SiteShell({ children }: { children: ReactNode }) {
               }
             }}>
             <div className="wrdm-container wrdm-mobile-links">
-              {navigation.map(([label, href]) => (
-                <a key={href} href={href} onClick={() => setMobileMenuOpen(false)}>{label}</a>
-              ))}
+              {navigation.map((item) =>
+                item.groups ? (
+                  <div key={item.label} className="wrdm-mobile-section">
+                    <button type="button" className="wrdm-mobile-trigger" aria-expanded={mobileSection === item.label}
+                      onClick={() => setMobileSection((m) => (m === item.label ? null : item.label))}>
+                      {item.label}<Chevron />
+                    </button>
+                    {mobileSection === item.label && (
+                      <div className="wrdm-mobile-panel">
+                        {item.groups.map((group, i) => (
+                          <div key={i}>
+                            {group.heading && <p className="wrdm-nav-heading">{group.heading}</p>}
+                            {group.links.map((link) => (
+                              <a key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)}>{link.label}</a>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <a key={item.label} href={item.href} className="wrdm-mobile-link" onClick={() => setMobileMenuOpen(false)}>{item.label}</a>
+                ),
+              )}
               <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Course enquiry")}`} className="wrdm-button wrdm-secondary">Email Me</a>
               <a href="/enrol" className="wrdm-button wrdm-primary" onClick={() => setMobileMenuOpen(false)}>Enrol</a>
             </div>
@@ -694,6 +939,12 @@ export default function SiteShell({ children }: { children: ReactNode }) {
           </div>
           <div className="wrdm-footer-bottom">
             <p className="wrdm-copyright">© 2026 #WeReallyDoMaths. All rights reserved.</p>
+            <nav className="wrdm-footer-links" aria-label="More">
+              <a href="/parents">For Parents</a>
+              <a href="/#how">How It Works</a>
+              <a href="/#teacher">About Me</a>
+              <a href="/#faq">FAQ</a>
+            </nav>
             <nav className="wrdm-footer-links" aria-label="Policies">
               <a href="/privacy-policy">Privacy Policy</a>
               <a href="/terms-and-conditions">Terms and Conditions</a>

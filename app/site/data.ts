@@ -6,8 +6,7 @@
 export const ENROL_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSe5rZYmA0RoxtyCp3eCZHrrQcv0udhS-MVfyAozyDhWDtEITA/viewform?hl=en";
 export const CONTACT_EMAIL = "admin@wereallydomaths.info";
-// TODO: add the YouTube channel link once the channel exists, e.g. "https://www.youtube.com/@wereallydomaths".
-export const YOUTUBE_CHANNEL_URL = "";
+export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@wereallydomaths";
 
 export const SITE_URL = "https://www.wereallydomaths.com";
 
@@ -30,7 +29,7 @@ export const block = {
   start: "w/c 29 March 2027",
   end: "w/c 24 May 2027",
   weeks: 6,
-  groupSize: "Live lessons with Seymour in groups of up to 8 students",
+  groupSize: "Live lessons with me in groups of up to 8 students",
   timeNote:
     "Times are UAE time (GST). UK times are British Summer Time, 3 hours behind the UAE. Weekday groups suit UAE students; UK students join on Saturday.",
 };
@@ -86,9 +85,9 @@ export const courses: Course[] = [
     dropInLength: "45 minutes",
     markedPapers: 3,
     sessions: [
-      { day: "Tuesday", uae: "5:00–6:00 pm", uk: "2:00–3:00 pm", label: "Group lesson with Seymour (UAE)" },
-      { day: "Saturday", uae: "10:00–11:00 am", uk: "7:00–8:00 am", label: "Group lesson with Seymour (UAE, second group)" },
-      { day: "Saturday", uae: "11:15 am–12:15 pm", uk: "8:15–9:15 am", label: "Group lesson with Seymour (UK)" },
+      { day: "Tuesday", uae: "5:00–6:00 pm", uk: "2:00–3:00 pm", label: "Group lesson (UAE)" },
+      { day: "Saturday", uae: "10:00–11:00 am", uk: "7:00–8:00 am", label: "Group lesson (UAE, second group)" },
+      { day: "Saturday", uae: "11:15 am–12:15 pm", uk: "8:15–9:15 am", label: "Group lesson (UK)" },
       { day: "Tuesday", uae: "6:15–7:00 pm", uk: "3:15–4:00 pm", label: "Drop-in" },
     ],
     outline: [
@@ -120,7 +119,7 @@ export const courses: Course[] = [
     dropInLength: "60 minutes",
     markedPapers: 3,
     sessions: [
-      { day: "Wednesday", uae: "5:00–6:30 pm", uk: "2:00–3:30 pm", label: "Group lesson with Seymour (UAE)" },
+      { day: "Wednesday", uae: "5:00–6:30 pm", uk: "2:00–3:30 pm", label: "Group lesson (UAE)" },
       { day: "Thursday", uae: "5:00–6:00 pm", uk: "2:00–3:00 pm", label: "Drop-in (all IAL units)" },
     ],
     outline: [
@@ -152,9 +151,9 @@ export const courses: Course[] = [
     dropInLength: "60 minutes",
     markedPapers: 3,
     sessions: [
-      { day: "Monday", uae: "5:00–6:30 pm", uk: "2:00–3:30 pm", label: "Group lesson with Seymour (UAE)" },
+      { day: "Monday", uae: "5:00–6:30 pm", uk: "2:00–3:30 pm", label: "Group lesson (UAE)" },
       // TODO: confirm which IAL unit the Saturday UK group covers.
-      { day: "Saturday", uae: "12:30–2:00 pm", uk: "9:30–11:00 am", label: "Group lesson with Seymour (UK)" },
+      { day: "Saturday", uae: "12:30–2:00 pm", uk: "9:30–11:00 am", label: "Group lesson (UK)" },
       { day: "Thursday", uae: "5:00–6:00 pm", uk: "2:00–3:00 pm", label: "Drop-in (all IAL units)" },
     ],
     outline: [
@@ -188,7 +187,7 @@ export const courses: Course[] = [
     markedPapers: 3,
     sessions: [
       // TODO: confirm the Pure 4 group slot. Friday is suggested to keep the other weekdays as they are.
-      { day: "Friday", uae: "5:00–6:30 pm", uk: "2:00–3:30 pm", label: "Group lesson with Seymour (UAE)" },
+      { day: "Friday", uae: "5:00–6:30 pm", uk: "2:00–3:30 pm", label: "Group lesson (UAE)" },
       { day: "Thursday", uae: "5:00–6:00 pm", uk: "2:00–3:00 pm", label: "Drop-in (all IAL units)" },
     ],
     outline: [
@@ -221,10 +220,11 @@ export const includes: { item: string; selfStudy: boolean; full: boolean }[] = [
   { item: "Exam question walkthroughs on video", selfStudy: true, full: true },
   { item: "Exam tips, tricks and common mistakes", selfStudy: true, full: true },
   { item: "Weekly worksheets with answers", selfStudy: true, full: true },
+  { item: "Interactive online practice: type your answers, get instant right/wrong marking, then unlock the full mark scheme", selfStudy: true, full: true },
   { item: "Free past-paper question booklets by topic, with worked solutions", selfStudy: true, full: true },
   { item: "Predicted papers for your exam", selfStudy: true, full: true },
-  { item: "Weekly live group lesson with Seymour on Google Meet (up to 8 students)", selfStudy: false, full: true },
-  { item: "Weekly live drop-in with Seymour on Google Meet", selfStudy: false, full: true },
+  { item: "Weekly live group lesson with me on Google Meet (up to 8 students)", selfStudy: false, full: true },
+  { item: "Weekly live drop-in with me on Google Meet", selfStudy: false, full: true },
   { item: "Exam papers marked with written feedback", selfStudy: false, full: true },
 ];
 
@@ -247,6 +247,10 @@ export const materials: { title: string; description: string }[] = [
     description: "Practice questions for each week's topic, from warm-up to challenge, with full answers so you can check as you go.",
   },
   {
+    title: "Interactive online practice",
+    description: "Type your answers on the website and find out instantly whether they are right or wrong. Once you have had a go, unlock the full mark scheme to see exactly where the marks come from.",
+  },
+  {
     title: "Free past-paper booklets by topic",
     description: "Free with every course: every past-paper question on each topic collected into one booklet, with fully worked solutions, so you can practise one topic at a time.",
   },
@@ -256,25 +260,52 @@ export const materials: { title: string; description: string }[] = [
   },
 ];
 
-// Free videos on the public YouTube channel, shown on /videos.
+// Free resources: one page per level at /free-resources/<slug>, each with videos and worksheets by topic.
+export type FreeLevel = { slug: string; name: string; short: string; years: string; description: string };
+export const freeLevels: FreeLevel[] = [
+  { slug: "ks3", name: "Key Stage 3", short: "KS3", years: "Years 7 to 9", description: "Build strong foundations in number, algebra, geometry and data." },
+  { slug: "gcse", name: "GCSE", short: "GCSE", years: "Years 10 and 11 (KS4)", description: "Topic videos and worksheets for GCSE Mathematics." },
+  { slug: "igcse", name: "IGCSE", short: "IGCSE", years: "Years 10 and 11 (KS4)", description: "Topic videos and worksheets for Pearson Edexcel International GCSE Mathematics." },
+  { slug: "a-level", name: "A Level", short: "A Level", years: "Years 12 and 13 (KS5)", description: "Topic videos and worksheets for A Level Mathematics." },
+  { slug: "international-a-level", name: "International A Level", short: "IAL", years: "Years 12 and 13 (KS5)", description: "Topic videos and worksheets for Pearson Edexcel International A Level Mathematics." },
+];
+
+// Free worksheets, shown on the free resources page for their level.
+// To add one: put the PDF in public/ and add a line here.
+export type Worksheet = { levelSlug: string; course: string; topic: string; title: string; href: string; unitSlug?: string };
+export const freeWorksheets: Worksheet[] = [
+  {
+    levelSlug: "international-a-level",
+    course: "Mechanics 1 (WME01)",
+    topic: "Statics of a particle",
+    title: "Key ideas and 5 practice questions with mark scheme",
+    href: "/units/statics/statics-key-ideas-and-practice.pdf",
+    unitSlug: "statics-of-a-particle",
+  },
+];
+
+// Free videos on the public YouTube channel, shown on the free resources page for their level (levelSlug).
 // To add a video: add a line with its YouTube ID (the part after "v=" in the link).
 // Videos without an ID show as "Coming soon".
 export type Video = { title: string; youtubeId: string; kind: "Basics" | "Exam question" | "Challenge" };
-export type VideoTopic = { level: string; course: string; topic: string; videos: Video[] };
+export type VideoTopic = { levelSlug: string; level: string; course: string; topic: string; unitSlug?: string; playlistUrl?: string; videos: Video[] };
 
 export const videoTopics: VideoTopic[] = [
   {
+    levelSlug: "international-a-level",
     level: "International A Level",
     course: "Mechanics 1 (WME01)",
     topic: "Statics of a particle",
+    unitSlug: "statics-of-a-particle",
+    playlistUrl: "https://www.youtube.com/playlist?list=PLNq1ohJzYw6s",
     videos: [
-      { title: "The basics, part 1: force triangles", youtubeId: "", kind: "Basics" },
-      { title: "The basics, part 2: resolving forces", youtubeId: "", kind: "Basics" },
-      { title: "WME01 2017, Question 1", youtubeId: "", kind: "Exam question" },
-      { title: "WME01 January 2022, Question 1", youtubeId: "", kind: "Exam question" },
-      { title: "WME01 June 2018, Question 7", youtubeId: "", kind: "Exam question" },
-      { title: "WME01 October 2026, Question 7", youtubeId: "", kind: "Exam question" },
-      { title: "WME01 January 2025, Question 6", youtubeId: "", kind: "Challenge" },
+      { title: "Statics basics part 1: resolving forces with force triangles", youtubeId: "zsUDuyNuJCo", kind: "Basics" },
+      { title: "Statics basics part 2: friction and limiting equilibrium", youtubeId: "Bs5u50MwDsI", kind: "Basics" },
+      { title: "WME01 June 2017, Question 1", youtubeId: "14slTD9HKqY", kind: "Exam question" },
+      { title: "WME01 January 2022, Question 1", youtubeId: "7Ql8SwhoGx4", kind: "Exam question" },
+      { title: "WME01 June 2018, Question 7", youtubeId: "d8uh3eaJdZ4", kind: "Exam question" },
+      { title: "WME01 October 2026, Question 7", youtubeId: "OdVdsDhUhr0", kind: "Exam question" },
+      { title: "WME01 January 2025, Question 6", youtubeId: "qD6SQ2sthU4", kind: "Challenge" },
     ],
   },
 ];

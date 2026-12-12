@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 
 import SiteShell from "../../site/SiteShell";
 import { block, courses, includes, ialBundle } from "../../site/data";
-import { ContactPanel, EarlyBirdNote, MaterialsGrid, PriceTags, PriceText, SessionsTable } from "../../site/parts";
+import { units } from "../../site/units";
+import { ContactPanel, EarlyBirdNote, MaterialsGrid, PriceTags, PriceText, SessionsTable, YourWeek } from "../../site/parts";
 
 export function generateStaticParams() {
   return courses.map((course) => ({ slug: course.slug }));
@@ -60,7 +61,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             </div>
             <div className="wrdm-option">
               <h3>Full course · <PriceText option={course.options[1]} /></h3>
-              <p>Everything in self-study, plus {block.weeks} live group lessons with Seymour of {course.lessonLength} (up to 8 students), {block.weeks} drop-ins of {course.dropInLength} and {course.markedPapers} exam papers marked with feedback.</p>
+              <p>Everything in self-study, plus {block.weeks} live group lessons with me of {course.lessonLength} (up to 8 students), {block.weeks} drop-ins of {course.dropInLength} and {course.markedPapers} exam papers marked with feedback.</p>
               <EarlyBirdNote />
               <a href="/enrol" className="wrdm-button wrdm-primary">Enrol for the full course</a>
             </div>
@@ -75,6 +76,8 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
+      <YourWeek />
+
       <section className="wrdm-section wrdm-container" aria-labelledby="materials-title">
         <div className="wrdm-intro-panel">
           <div className="wrdm-section-heading">
@@ -85,6 +88,17 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
           <MaterialsGrid />
         </div>
       </section>
+
+      {units.some((u) => u.courseSlug === course.slug) && (
+        <section className="wrdm-section wrdm-container" aria-labelledby="units-title">
+          <aside className="wrdm-follow-on">
+            <h3 id="units-title">Try a free unit package</h3>
+            {units.filter((u) => u.courseSlug === course.slug).map((u) => (
+              <p key={u.slug}><a href={`/units/${u.slug}`} className="wrdm-inline-link">{u.title}</a>: videos, key ideas and practice questions that mark your answers as you go.</p>
+            ))}
+          </aside>
+        </section>
+      )}
 
       <section className="wrdm-section wrdm-container" aria-labelledby="times-title">
         <div className="wrdm-section-heading">

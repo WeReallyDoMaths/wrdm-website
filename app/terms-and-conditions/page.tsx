@@ -18,7 +18,7 @@ const sections: PolicySection[] = [
     ],
     list: [
       "Self-study: course videos, exam question walkthroughs, exam tips, weekly worksheets, free past-paper booklets by topic and predicted papers.",
-      "Full course: everything in self-study, plus a weekly live group lesson with Seymour, a weekly live drop-in and marked exam papers with written feedback.",
+      "Full course: everything in self-study, plus a weekly live group lesson, a weekly live drop-in and marked exam papers with written feedback.",
     ],
     after: [
       "Course dates, times, prices and what is included are shown on each course page at the time of enrolment.",
@@ -27,7 +27,7 @@ const sections: PolicySection[] = [
   {
     heading: "Live Lessons and Groups",
     list: [
-      "Live lessons and drop-ins are taught by Seymour on Google Meet. Times are shown in UAE time with the UK time beside them.",
+      "Live lessons and drop-ins are taught live on Google Meet. Times are shown in UAE time with the UK time beside them.",
       "Groups have up to 8 students. A group runs once at least 3 students have enrolled. If a group does not reach 3, we will offer another group, a move to self-study with the difference refunded, or a full refund.",
       "If we have to cancel a session, we will rearrange it or refund that session.",
       "Students should join on time, use their own name, and be respectful to the teacher and other students.",
@@ -42,7 +42,7 @@ const sections: PolicySection[] = [
   {
     heading: "Marking and Feedback",
     paragraphs: [
-      "Full-course students upload exam papers through Google Classroom by the dates given. Papers are marked with written feedback, usually within five working days. Work handed in late may be marked if time allows.",
+      "Course materials are shared through Google Classroom. Full-course students scan their exam papers and submit them in Google Classroom by the dates given. Papers are marked and returned there with written feedback, usually within five working days. Work handed in late may be marked if time allows.",
     ],
   },
   {
@@ -63,7 +63,7 @@ const sections: PolicySection[] = [
   {
     heading: "Results",
     paragraphs: [
-      "We will do everything we can to help every student succeed, but exam grades cannot be guaranteed. Results depend on many things, including attendance, effort and independent practice. Results shown on our website are from Seymour's own classes and tutoring.",
+      "We will do everything we can to help every student succeed, but exam grades cannot be guaranteed. Results depend on many things, including attendance, effort and independent practice. Results shown on our website come from our own classroom teaching and tutoring.",
     ],
   },
   {
