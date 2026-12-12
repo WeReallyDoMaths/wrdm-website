@@ -18,7 +18,7 @@ export const earlyBird = {
 
 // Results shown on the home page. Keep these accurate and up to date.
 export const results = [
-  { figure: "96%", label: "of my most recent Year 11 class achieved Grade 9", source: "My full-time school teaching, summer 2026" },
+  { figure: "96%", label: "of my most recent IGCSE class achieved Grade 9", source: "My full-time school teaching, IGCSE November 2025" },
   { figure: "9s and As", label: "the grades students I tutor usually achieve at GCSE, IGCSE and A Level", source: "My private tutoring" },
   { figure: "10+ years", label: "teaching mathematics in the UK and Dubai, with strong International A Level results across my year group", source: "Two master’s degrees in Mathematics" },
 ];

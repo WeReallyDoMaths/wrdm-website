@@ -167,7 +167,7 @@ export default function Home() {
             <h2 id="teacher-title">Seymour Williams</h2>
             <p className="wrdm-teacher-role">Founder of #WeReallyDoMaths</p>
             <p className="wrdm-teacher-bio">An experienced mathematics teacher with over ten years of teaching experience across the United Kingdom and Dubai, and two master’s degrees in Mathematics.</p>
-            <p className="wrdm-teacher-bio">In my full-time school role, 96% of my most recent Year 11 class achieved Grade 9, and my International A Level students achieved strong results across the year group. Students I tutor privately usually go on to achieve 9s at GCSE and As at A Level.</p>
+            <p className="wrdm-teacher-bio">In my full-time school role, 96% of my most recent IGCSE class achieved Grade 9 in the November 2025 exams, and my International A Level students achieved strong results across the year group. Students I tutor privately usually go on to achieve 9s at GCSE and As at A Level.</p>
             <p className="wrdm-teacher-bio">My teaching combines clear modelling, purposeful practice and feedback that helps students understand where they went wrong and what to do next.</p>
           </div>
         </div>
